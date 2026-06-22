@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>4장 실습 · 나만의 연락처 앱</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)과 화면을 함께 보세요.</p>
+    <div id="screen"></div>
+    <script>
+      // 1단계: 연락처 3명을 객체 배열로 만들기
+      const contacts = [
+        { name: "수진", age: 20, city: "서울" },
+        { name: "민준", age: 17, city: "부산" }, // 3단계 확인용으로 20 미만 한 명
+        { name: "지우", age: 30, city: "대구" },
+      ];
+      console.log("1단계 - 연락처 전체:", contacts);
+
+      // 2단계: 전체 이름 출력하기
+      console.log("--- 2단계: 전체 이름 ---");
+      for (const contact of contacts) {
+        console.log(contact.name);
+      }
+
+      // 3단계: 나이가 20 이상인 사람만 출력하기
+      console.log("--- 3단계: 나이 20 이상 ---");
+      for (const contact of contacts) {
+        if (contact.age >= 20) {
+          console.log(`${contact.name} (${contact.age}세)`);
+        }
+      }
+
+      // 4단계(도전): 새 연락처 추가 후 다시 전체 출력
+      contacts.push({ name: "하늘", age: 28, city: "인천" });
+      console.log("--- 4단계: 추가 후 전체 ---");
+      for (const contact of contacts) {
+        console.log(contact.name);
+      }
+
+      // (선택) 화면에도 이름 목록 표시(자세한 방법은 6장)
+      let html = "<ul>";
+      for (const contact of contacts) {
+        html += `<li>${contact.name} (${contact.age}세, ${contact.city})</li>`;
+      }
+      html += "</ul>";
+      document.getElementById("screen").innerHTML =
+        `<p>연락처 ${contacts.length}명</p>${html}`;
+    </script>
+  </body>
+</html>

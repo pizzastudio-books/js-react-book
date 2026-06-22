@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>4장 · 04 목록 순회</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)을 열어 결과를 확인하세요.</p>
+    <div id="screen"></div>
+    <script>
+      const contacts = [
+        { name: "수진", age: 20, city: "서울" },
+        { name: "민준", age: 25, city: "부산" },
+        { name: "지우", age: 30, city: "대구" },
+      ];
+
+      // 배열에서 값을 하나씩 꺼내 contact 로 받는다
+      console.log("--- for...of 로 한 명씩 ---");
+      for (const contact of contacts) {
+        console.log(`${contact.name} / ${contact.age}세 / ${contact.city}`);
+      }
+
+      // 번호가 꼭 필요할 때만 쓰는 전통 for 문
+      console.log("--- 전통 for 문(번호로 접근) ---");
+      for (let i = 0; i < contacts.length; i++) {
+        console.log(`${i}번:`, contacts[i].name);
+      }
+
+      // 화면에 목록으로 표시(자세한 방법은 6장)
+      let html = "<ul>";
+      for (const contact of contacts) {
+        html += `<li>${contact.name} (${contact.age}세, ${contact.city})</li>`;
+      }
+      html += "</ul>";
+
+      const screen = document.getElementById("screen");
+      screen.innerHTML = `<p>연락처 목록</p>${html}`;
+    </script>
+  </body>
+</html>

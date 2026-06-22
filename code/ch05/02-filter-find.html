@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>5장 · filter / find</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)을 열어 결과를 확인하세요.</p>
+    <div id="output" style="font-size: 18px; margin-top: 12px; line-height: 1.8"></div>
+    <script>
+      const products = [
+        { name: "아메리카노", price: 3000 },
+        { name: "카페라떼", price: 4500 },
+        { name: "녹차", price: 2500 },
+        { name: "케이크", price: 6000 },
+        { name: "쿠키", price: 2000 },
+      ];
+
+      // filter: 조건이 참인 항목만 모아 새 배열로 돌려줍니다
+      const cheap = products.filter((product) => product.price <= 3000);
+      console.log("3000원 이하 상품:", cheap);
+
+      // 조건에 맞는 게 없으면 빈 배열을 돌려줍니다
+      const tooCheap = products.filter((product) => product.price < 1000);
+      console.log("1000원 미만:", tooCheap);
+
+      // find: 조건에 맞는 첫 항목 하나를 그대로 돌려줍니다
+      const firstExpensive = products.find((product) => product.price >= 5000);
+      console.log("5000원 이상 첫 상품:", firstExpensive);
+
+      // 조건에 맞는 게 없으면 undefined를 돌려줍니다
+      const notFound = products.find((product) => product.name === "주스");
+      console.log("주스 찾기:", notFound);
+
+      const cheapNames = cheap.map((p) => p.name).join(", ");
+      document.getElementById("output").innerHTML = `
+        3000원 이하 (filter → 새 배열): ${cheapNames}<br>
+        5000원 이상 첫 상품 (find → 하나): ${firstExpensive.name}
+      `;
+    </script>
+  </body>
+</html>

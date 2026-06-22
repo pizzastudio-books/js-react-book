@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>5장 · 불변성 (원본을 두고 새 배열 만들기)</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)을 열어 결과를 확인하세요.</p>
+    <div id="output" style="font-size: 18px; margin-top: 12px; line-height: 1.8"></div>
+    <script>
+      // 1) push: 원본 배열을 직접 바꿉니다
+      const fruitsA = ["사과", "바나나"];
+      fruitsA.push("포도");
+      console.log("push 후 원본:", fruitsA);
+
+      // 2) 스프레드(...): 원본은 그대로 두고 새 배열을 만듭니다
+      const fruits = ["사과", "바나나"];
+      const added = [...fruits, "포도"];
+      console.log("원본 그대로:", fruits);
+      console.log("새로 만든 것:", added);
+
+      // 삭제는 filter, 수정은 map으로 새 배열을 만듭니다
+      const removed = fruits.filter((x) => x !== "바나나");
+      const updated = fruits.map((x) => x + "!");
+      console.log("바나나 뺀 새 배열:", removed);
+      console.log("느낌표 붙인 새 배열:", updated);
+      console.log("원본은 여전히:", fruits);
+
+      // 주의: sort는 원본을 바꿉니다. 복사한 뒤 정렬하면 원본을 지킵니다.
+      const scores = [30, 10, 20];
+      const sorted = [...scores].sort((a, b) => a - b);
+      console.log("원본:", scores);
+      console.log("정렬한 새 배열:", sorted);
+
+      document.getElementById("output").innerHTML = `
+        push 후 원본(바뀜): [${fruitsA.join(", ")}]<br>
+        스프레드 후 원본(그대로): [${fruits.join(", ")}]<br>
+        → 새 배열: [${added.join(", ")}]
+      `;
+    </script>
+  </body>
+</html>

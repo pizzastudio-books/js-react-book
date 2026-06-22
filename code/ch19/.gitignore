@@ -1,0 +1,6 @@
+node_modules
+dist
+
+# 환경 변수 파일은 깃에 올리지 않습니다 (API 키 보호)
+.env
+.env.local

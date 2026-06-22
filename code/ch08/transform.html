@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>8장 실습 · 모던 자바스크립트로 데이터 다듬기</title>
+  </head>
+  <body>
+    <div id="output"></div>
+    <script>
+      // 1단계: 구조 분해로 사용자 요약 만들기 (city는 기본값)
+      function getUserSummary(user) {
+        const { name, age, city = "미입력" } = user;
+        return `${name}(${age}) · ${city}`;
+      }
+
+      // 2단계: 스프레드로 사용자 추가 (원본은 그대로)
+      function addUser(users, newUser) {
+        return [...users, newUser];
+      }
+
+      // 3단계: 레스트로 전부 더하기
+      function sumAll(...nums) {
+        return nums.reduce((total, n) => total + n, 0);
+      }
+
+      // 함수 써 보기
+      const users = [{ name: "민지", age: 22 }];
+      const updated = addUser(users, { name: "하늘", age: 25 });
+      const summary = getUserSummary({ name: "수진", age: 20, city: "서울" });
+      const total = sumAll(10, 20, 30);
+
+      console.log("요약:", summary);
+      console.log("원본 배열(그대로):", users);
+      console.log("추가 후 새 배열:", updated);
+      console.log("합계:", total);
+      console.log("city 없는 사용자:", getUserSummary({ name: "도윤", age: 31 }));
+
+      // 도전: 옵셔널 체이닝으로 없는 주소 안전하게 꺼내기
+      const order = { customer: { name: "민지" } }; // address가 없습니다
+      const city = order.customer.address?.city ?? "배송지 미입력";
+      console.log("배송지:", city);
+
+      // 화면에도 표시(자세한 방법은 6장)
+      document.getElementById("output").textContent =
+        `${summary} / 합계 ${total} / 배송지 ${city}`;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>3장 · 함수 기본(선언과 호출)</title>
+  </head>
+  <body>
+    <div id="output" style="white-space: pre-line"></div>
+    <script>
+      // 묶기 전: 같은 줄을 이름만 바꿔 반복
+      console.log("안녕하세요, 수진님!");
+      console.log("안녕하세요, 민준님!");
+      console.log("안녕하세요, 지아님!");
+
+      // function으로 묶고 greet이라는 이름을 붙입니다
+      function greet(name) {
+        console.log("안녕하세요, " + name + "님!");
+      }
+
+      greet("수진");
+      greet("민준");
+      greet("지아");
+
+      // 이름만 적고 괄호를 안 붙이면 실행되지 않습니다
+      greet; // 아무 일도 안 일어남
+      greet("여러분"); // 괄호를 붙여야 실행됨
+
+      // 화면에도 같은 인사를 쌓아 보여 줍니다
+      let screenText = "";
+      function greetOnScreen(name) {
+        screenText += "안녕하세요, " + name + "님!\n";
+      }
+      greetOnScreen("수진");
+      greetOnScreen("민준");
+      greetOnScreen("지아");
+      document.getElementById("output").textContent = screenText;
+    </script>
+  </body>
+</html>

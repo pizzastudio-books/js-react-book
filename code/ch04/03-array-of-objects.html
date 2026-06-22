@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>4장 · 03 배열 속 객체</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)을 열어 결과를 확인하세요.</p>
+    <div id="screen"></div>
+    <script>
+      // 배열 안에 객체를 여러 개 담는다
+      const contacts = [
+        { name: "수진", age: 20, city: "서울" },
+        { name: "민준", age: 25, city: "부산" },
+        { name: "지우", age: 30, city: "대구" },
+      ];
+      console.log("연락처 전체:", contacts);
+      console.log("연락처 인원수:", contacts.length);
+
+      // 번호로 객체를 꺼낸 뒤, 점으로 그 안의 값을 꺼낸다
+      console.log("0번 연락처(객체):", contacts[0]);
+      console.log("0번 연락처의 이름:", contacts[0].name);
+      console.log("1번 연락처의 도시:", contacts[1].city);
+      console.log("2번 연락처의 나이:", contacts[2].age);
+
+      contacts[0].age = 21;
+      console.log("수진 나이 변경 후:", contacts[0]);
+
+      // 화면에도 일부 정보 표시(자세한 방법은 6장)
+      const screen = document.getElementById("screen");
+      screen.innerHTML = `
+        <p>총 <strong>${contacts.length}명</strong>의 연락처가 있습니다.</p>
+        <p>첫 번째: ${contacts[0].name} (${contacts[0].age}세, ${contacts[0].city})</p>
+      `;
+    </script>
+  </body>
+</html>

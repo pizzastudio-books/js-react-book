@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>3장 · 매개변수와 return</title>
+  </head>
+  <body>
+    <div id="output" style="white-space: pre-line"></div>
+    <script>
+      function add(a, b) {
+        return a + b; // 계산 결과를 밖으로 돌려줌
+      }
+
+      const sum = add(3, 5); // 돌려받은 값을 상자에 담음
+      console.log("3 + 5 =", sum);
+      console.log("10 + 20 =", add(10, 20));
+
+      function rectangleArea(width, height) {
+        return width * height;
+      }
+      console.log("가로 4 · 세로 6 의 넓이 =", rectangleArea(4, 6));
+
+      // return 있는 함수 vs 없는 함수
+      function addReturn(a, b) {
+        return a + b; // 결과를 돌려줌
+      }
+      function addPrint(a, b) {
+        console.log(a + b); // 보여 주기만 하고 안 돌려줌
+      }
+
+      console.log("돌려준 값:", addReturn(2, 3));
+      console.log("안 돌려준 값:", addPrint(2, 3));
+
+      const lines = [
+        "add(3, 5) = " + add(3, 5),
+        "직사각형(4 × 6) 넓이 = " + rectangleArea(4, 6),
+        "return 없는 함수의 결과 = " + addPrint(2, 3),
+      ];
+      document.getElementById("output").textContent = lines.join("\n");
+    </script>
+  </body>
+</html>

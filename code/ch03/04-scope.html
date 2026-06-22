@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>3장 · 변수가 보이는 범위(스코프)</title>
+  </head>
+  <body>
+    <div id="output" style="white-space: pre-line"></div>
+    <script>
+      // 어디서나 보이는 값
+      const shopName = "행복마트";
+
+      function makeSecret() {
+        const secret = "비밀번호 1234"; // 이 함수 안에서만 보이는 값
+        console.log("함수 안에서:", secret);
+      }
+      makeSecret();
+
+      // 아래 주석을 풀면 "secret is not defined" 오류가 납니다.
+      // console.log("함수 밖에서:", secret);
+
+      console.log("가게 이름은 어디서나 보입니다:", shopName);
+
+      // 함수가 다르면 같은 이름을 써도 부딪히지 않습니다
+      function roomA() {
+        let count = 1;
+        console.log("A 방:", count + 10);
+      }
+      function roomB() {
+        let count = 100;
+        console.log("B 방:", count);
+      }
+      roomA();
+      roomB();
+
+      document.getElementById("output").textContent =
+        "shopName 은 함수 안/밖에서 모두 보입니다 → " + shopName + "\n" +
+        "secret 은 makeSecret 함수 안에서만 보입니다";
+    </script>
+  </body>
+</html>

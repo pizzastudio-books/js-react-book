@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>2장 · 비교/논리 연산자</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)을 열어 결과를 확인하세요.</p>
+    <script>
+      // 비교 연산자: 답은 늘 true 아니면 false
+      console.log(10 > 3);
+      console.log(10 < 3);
+      console.log(5 >= 5);
+      console.log(3 !== 5);
+
+      // === 는 값과 종류까지 같아야 true
+      console.log(1 === 1);
+      console.log(1 === "1");
+
+      // == 는 종류를 대충 보므로 쓰지 않습니다
+      console.log(1 == "1");
+
+      // 논리 연산자: 그리고(&&), 또는(||), 아니다(!)
+      const age = 20;
+      const hasTicket = true;
+      console.log(age >= 20 && hasTicket);
+      console.log(false || true);
+      console.log(!hasTicket);
+    </script>
+  </body>
+</html>

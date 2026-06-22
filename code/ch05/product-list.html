@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>5장 실습 · 상품 목록 가공하기</title>
+  </head>
+  <body>
+    <h1>상품 목록 가공하기</h1>
+    <div id="output" style="font-size: 18px; margin-top: 12px; line-height: 1.8"></div>
+
+    <script>
+      // 원본 데이터 — 끝까지 이 배열은 변하지 않아야 합니다(불변성).
+      const products = [
+        { name: "아메리카노", price: 3000, category: "음료" },
+        { name: "카페라떼", price: 4500, category: "음료" },
+        { name: "케이크", price: 6000, category: "디저트" },
+        { name: "쿠키", price: 2000, category: "디저트" },
+        { name: "녹차", price: 2500, category: "음료" },
+      ];
+
+      // 1단계: filter — category가 "음료"인 상품만 새 배열로
+      const drinks = products.filter((product) => product.category === "음료");
+      console.log("1단계 음료만:", drinks);
+
+      // 2단계: map — 각 음료에서 이름만 뽑아 새 배열로
+      const drinkNames = drinks.map((product) => product.name);
+      console.log("2단계 이름들:", drinkNames);
+
+      // 3단계: reduce — 음료 가격을 하나로 모아 합계로 (초기값 0)
+      const drinkTotal = drinks.reduce((acc, product) => acc + product.price, 0);
+      console.log("3단계 총액:", drinkTotal);
+
+      // 4단계 도전: map + 스프레드로 10% 할인한 새 배열 (원본 보존)
+      const discounted = products.map((product) => ({
+        ...product,
+        price: product.price * 0.9,
+      }));
+      console.log("4단계 할인 적용:", discounted);
+      console.log("원본 그대로?:", products);
+
+      document.getElementById("output").innerHTML = `
+        음료 이름: ${drinkNames.join(", ")}<br>
+        음료 총액: ${drinkTotal.toLocaleString()}원
+      `;
+    </script>
+  </body>
+</html>

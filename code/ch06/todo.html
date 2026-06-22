@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>6장 실습 · 할 일 목록(To-Do)</title>
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      input { font-size: 18px; padding: 6px; }
+      button { font-size: 16px; padding: 4px 10px; cursor: pointer; }
+      ul { list-style: none; padding: 0; font-size: 18px; }
+      li { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+      .text { cursor: pointer; }
+      .done { text-decoration: line-through; color: gray; } /* 완료 표시 */
+    </style>
+  </head>
+  <body>
+    <h1>할 일 목록</h1>
+
+    <input id="todoInput" type="text" placeholder="할 일을 입력하세요" />
+    <button id="addBtn">추가</button>
+
+    <ul id="todoList"></ul>
+
+    <script>
+      const todoInput = document.querySelector("#todoInput");
+      const addBtn = document.querySelector("#addBtn");
+      const todoList = document.querySelector("#todoList");
+
+      addBtn.addEventListener("click", function () {
+        const text = todoInput.value;
+        if (text === "") return;
+
+        const li = document.createElement("li");
+
+        const span = document.createElement("span");
+        span.textContent = text;
+        span.className = "text";
+        span.addEventListener("click", function () {
+          span.classList.toggle("done"); // 글자를 누르면 줄긋기 켜고 끄기
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "삭제";
+        delBtn.addEventListener("click", function () {
+          li.remove(); // 이 줄을 화면에서 지우기
+        });
+
+        li.append(span, delBtn); // 글자와 삭제 버튼을 한 줄에 같이 붙이기
+        todoList.append(li);
+
+        todoInput.value = "";
+        todoInput.focus();
+      });
+    </script>
+  </body>
+</html>

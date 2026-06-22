@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>4장 · 02 객체 기초</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)을 열어 결과를 확인하세요.</p>
+    <div id="screen"></div>
+    <script>
+      const person = {
+        name: "수진",
+        age: 20,
+        city: "서울",
+      };
+      console.log("사람 한 명:", person);
+
+      // 점 표기법으로 값 읽기
+      console.log("이름:", person.name);
+      console.log("나이:", person.age);
+      console.log("도시:", person.city);
+
+      person.age = 21; // 이미 있는 이름표의 값 바꾸기
+      console.log("생일이 지난 후 나이:", person.age);
+
+      person.job = "학생"; // 없던 이름표는 새로 생긴다
+      console.log("직업 추가 후:", person);
+
+      // 화면에도 같은 정보 표시(자세한 방법은 6장)
+      const screen = document.getElementById("screen");
+      screen.innerHTML = `
+        <p><strong>${person.name}</strong>님</p>
+        <p>나이: ${person.age} / 도시: ${person.city} / 직업: ${person.job}</p>
+      `;
+    </script>
+  </body>
+</html>

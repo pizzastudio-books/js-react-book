@@ -1,0 +1,5 @@
+# 받아온 도구가 들어 있는 폴더. npm install 하면 다시 생기므로 깃에 올리지 않습니다.
+node_modules
+
+# 빌드 결과물. npm run build 하면 다시 생깁니다.
+dist

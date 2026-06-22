@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>5장 · forEach vs map</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)을 열어 결과를 확인하세요.</p>
+    <div id="output" style="font-size: 18px; margin-top: 12px; line-height: 1.8"></div>
+    <script>
+      const numbers = [1, 2, 3];
+
+      // 비교용: for 반복문으로 모든 값을 2배로 바꾸기
+      const doubledByFor = [];
+      for (let i = 0; i < numbers.length; i++) {
+        doubledByFor.push(numbers[i] * 2);
+      }
+      console.log("for로 2배:", doubledByFor);
+
+      // map: 각 항목을 바꿔 같은 개수의 새 배열로 돌려줍니다
+      const doubled = numbers.map((num) => num * 2);
+      console.log("원본:", numbers);
+      console.log("2배 배열:", doubled);
+
+      // 흔한 실수: 중괄호를 쓰면서 return을 빠뜨리면 undefined로 가득 찹니다
+      const wrong = numbers.map((n) => {
+        n * 2;
+      });
+      console.log("return 빠뜨림:", wrong);
+
+      // forEach: 각 항목을 실행만 합니다 (돌려주는 값 없음)
+      numbers.forEach((num) => {
+        console.log("현재 숫자:", num);
+      });
+      const forEachResult = numbers.forEach((num) => num * 2);
+      console.log("forEach가 돌려준 값:", forEachResult);
+
+      // 숫자 배열을 '원' 붙인 문자열 배열로 바꾸기
+      const prices = [1500, 3000, 4900];
+      const priceTexts = prices.map((price) => `${price.toLocaleString()}원`);
+      console.log("가격 텍스트:", priceTexts);
+
+      document.getElementById("output").innerHTML = `
+        원본 숫자: [${numbers.join(", ")}]<br>
+        map으로 2배: [${doubled.join(", ")}]<br>
+        가격 → 텍스트: ${priceTexts.join(" / ")}
+      `;
+    </script>
+  </body>
+</html>

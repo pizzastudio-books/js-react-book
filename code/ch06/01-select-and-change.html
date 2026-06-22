@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>6장 · 01 요소 선택하고 바꾸기</title>
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      .box { font-size: 18px; }
+    </style>
+  </head>
+  <body>
+    <h1>1번 예제 · querySelector로 요소 선택하고 바꾸기</h1>
+
+    <p id="hello">아직 아무 일도 일어나지 않았어요.</p>
+    <p class="box">이 문단은 class="box"로 골라봅니다.</p>
+
+    <script>
+      const hello = document.querySelector("#hello");
+      console.log("선택된 요소:", hello);
+
+      hello.textContent = "자바스크립트가 글자를 바꿨어요!";
+
+      hello.style.color = "crimson";
+      hello.style.fontSize = "24px";
+
+      const box = document.querySelector(".box");
+      box.textContent = "class는 점(.), id는 샵(#)으로 고릅니다.";
+      box.style.color = "teal";
+    </script>
+  </body>
+</html>

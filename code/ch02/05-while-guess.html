@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>2장 · while / break / continue</title>
+  </head>
+  <body>
+    <div id="output"></div>
+    <script>
+      // 입력 기능은 아직 안 배웠으니 시도들을 배열로 미리 준비해 흉내 냅니다
+      const answer = 7;
+      const guesses = [3, 10, 5, 7, 9];
+
+      let index = 0;
+      let found = false;
+
+      while (index < guesses.length) {
+        const guess = guesses[index];
+        index++; // 이 줄을 빼먹으면 끝나지 않습니다
+
+        if (guess === answer) {
+          console.log(`정답! ${guess} 을(를) 맞혔습니다.`);
+          found = true;
+          break; // 반복을 통째로 끝냅니다
+        }
+        if (guess < answer) {
+          console.log(`${guess} → 너무 작아요. 더 큰 수!`);
+          continue; // 이번 바퀴만 건너뛰고 다음 바퀴로
+        }
+        console.log(`${guess} → 너무 커요. 더 작은 수!`);
+      }
+
+      if (!found) {
+        console.log("시도 목록 안에 정답이 없었습니다.");
+      }
+      document.getElementById("output").textContent =
+        found ? "정답을 맞혔습니다." : "정답을 못 맞혔습니다.";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>3장 · 화살표 함수</title>
+  </head>
+  <body>
+    <div id="output" style="white-space: pre-line"></div>
+    <script>
+      // (1) 함수 선언식
+      function double1(x) {
+        return x * 2;
+      }
+      console.log("선언식:", double1(5));
+
+      // (2) 함수를 값처럼 상자에 담기(함수 표현식)
+      const double2 = function (x) {
+        return x * 2;
+      };
+      console.log("표현식:", double2(5));
+
+      // (3) 화살표 함수
+      const double3 = (x) => {
+        return x * 2;
+      };
+      console.log("화살표:", double3(5));
+
+      // (4) 한 줄이면 중괄호와 return 생략
+      const double4 = (x) => x * 2;
+      console.log("짧은 화살표:", double4(5));
+
+      const add = (a, b) => a + b;
+      console.log("add(3, 4):", add(3, 4));
+
+      // 함정: 중괄호를 쓰면 return을 같이 써야 함
+      const right = (x) => x * 2;     // 자동으로 돌려줌 → 10
+      const wrong = (x) => { x * 2 }; // 돌려주는 값이 없음 → undefined
+      console.log("자동으로 돌려줌:", right(5));
+      console.log("중괄호인데 return 빠짐:", wrong(5));
+
+      document.getElementById("output").textContent =
+        "double4(5) = " + double4(5) + "\nadd(3, 4) = " + add(3, 4);
+    </script>
+  </body>
+</html>

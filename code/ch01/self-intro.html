@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>1장 실습 · 자기소개 출력기</title>
+  </head>
+  <body>
+    <div id="output"></div>
+    <script>
+      const name = "수진";
+      const age = 20;
+      const city = "서울";
+      const hobby = "그림 그리기";
+
+      const intro = `저는 ${city}에 사는 ${age}살 ${name}입니다. 취미는 ${hobby}입니다.`;
+      console.log(intro);
+
+      // 문제 1: 내년 나이를 한 줄 더
+      const next = `내년이면 ${age + 1}살이 됩니다.`;
+      console.log(next);
+
+      // 화면에도 같은 문장 표시(자세한 방법은 6장)
+      document.getElementById("output").textContent = `${intro} ${next}`;
+    </script>
+  </body>
+</html>

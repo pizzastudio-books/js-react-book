@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>6장 · 03 입력값 읽어 인사하기</title>
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      input { font-size: 18px; padding: 6px; }
+      button { font-size: 18px; padding: 6px 14px; cursor: pointer; }
+      #greeting { font-size: 22px; margin-top: 16px; color: darkgreen; }
+    </style>
+  </head>
+  <body>
+    <h1>3번 예제 · 입력창에 이름을 받아 인사하기</h1>
+
+    <input id="nameInput" type="text" placeholder="이름을 입력하세요" />
+    <button id="greetBtn">인사하기</button>
+
+    <p id="greeting"></p>
+
+    <script>
+      const nameInput = document.querySelector("#nameInput");
+      const greetBtn = document.querySelector("#greetBtn");
+      const greeting = document.querySelector("#greeting");
+
+      greetBtn.addEventListener("click", function () {
+        const name = nameInput.value; // 입력칸은 .value로 읽습니다
+        console.log("입력된 이름:", name);
+
+        if (name === "") {
+          greeting.textContent = "이름을 먼저 입력해 주세요.";
+          return; // 비어 있으면 여기서 멈춥니다
+        }
+
+        greeting.textContent = `안녕하세요, ${name}님!`;
+      });
+    </script>
+  </body>
+</html>

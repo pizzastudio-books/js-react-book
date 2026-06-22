@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>8장 · 옵셔널 체이닝</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔을 열어 결과를 확인하세요.</p>
+    <script>
+      const userWithAddress = {
+        name: "수진",
+        address: { city: "서울", zipcode: "04524" },
+      };
+      const userNoAddress = {
+        name: "민지", // address가 없습니다
+      };
+
+      console.log("수진 도시:", userWithAddress.address.city);
+
+      // 아래 줄의 주석을 풀면 address가 undefined라 에러로 멈춥니다.
+      // console.log(userNoAddress.address.city);
+
+      // ?.를 붙이면 멈추지 않고 undefined가 됩니다.
+      console.log("민지 도시:", userNoAddress.address?.city);
+
+      // ??로 없을 때 쓸 값까지 정해 줍니다.
+      const city = userNoAddress.address?.city ?? "주소 미입력";
+      console.log("보기 좋게:", city);
+    </script>
+  </body>
+</html>

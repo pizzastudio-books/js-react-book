@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>8장 · 스프레드와 레스트</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔을 열어 결과를 확인하세요.</p>
+    <script>
+      const fruits = ["사과", "바나나"];
+      const more = ["포도", "귤"];
+
+      // 펼쳐서 하나로 합치기
+      const all = [...fruits, ...more];
+      console.log("합친 배열:", all);
+
+      // 원본은 그대로 두고 새 배열 만들기
+      const withCherry = [...fruits, "체리"];
+      console.log("원본:", fruits);
+      console.log("새 배열:", withCherry);
+
+      // 객체도 복사하면서 일부만 바꾸기
+      const user = { name: "수진", age: 20 };
+      const olderUser = { ...user, age: 21 };
+      console.log("원본 객체:", user);
+      console.log("바꾼 객체:", olderUser);
+
+      // 같은 ...인데 함수 입구에서는 모으기 (레스트)
+      function sum(...nums) {
+        return nums.reduce((total, n) => total + n, 0);
+      }
+      console.log("합계:", sum(1, 2, 3, 4));
+
+      // 배열에서도 앞 하나, 나머지 묶음
+      const scores = [90, 80, 70, 60];
+      const [top, ...rest] = scores;
+      console.log("1등:", top);
+      console.log("나머지:", rest);
+    </script>
+  </body>
+</html>

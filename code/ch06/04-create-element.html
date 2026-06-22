@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>6장 · 04 요소를 만들어 목록에 쌓기</title>
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      input { font-size: 18px; padding: 6px; }
+      button { font-size: 18px; padding: 6px 14px; cursor: pointer; }
+      ul { font-size: 18px; margin-top: 16px; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>4번 예제 · 입력값으로 목록 항목 만들기</h1>
+
+    <input id="fruitInput" type="text" placeholder="과일 이름" />
+    <button id="addBtn">추가</button>
+
+    <ul id="list"></ul>
+
+    <script>
+      const fruitInput = document.querySelector("#fruitInput");
+      const addBtn = document.querySelector("#addBtn");
+      const list = document.querySelector("#list");
+
+      addBtn.addEventListener("click", function () {
+        const text = fruitInput.value;
+        if (text === "") return;
+
+        const li = document.createElement("li"); // 1) 만들기
+        li.textContent = text;                    // 2) 글자 채우기
+        list.append(li);                          // 3) 붙이기
+
+        console.log("추가됨:", text);
+
+        fruitInput.value = ""; // 다음 입력을 위해 칸 비우기
+        fruitInput.focus();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>6장 · 02 클릭 이벤트와 카운트</title>
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      #count { font-size: 48px; font-weight: bold; color: royalblue; }
+      button { font-size: 18px; padding: 8px 16px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>2번 예제 · 버튼을 누를 때마다 숫자가 올라간다</h1>
+
+    <div id="count">0</div>
+    <button id="plusBtn">+1 누르기</button>
+
+    <script>
+      const countBox = document.querySelector("#count");
+      const plusBtn = document.querySelector("#plusBtn");
+
+      let count = 0; // 진짜 값은 이 변수가 들고 있습니다
+
+      plusBtn.addEventListener("click", function () {
+        count = count + 1;
+        countBox.textContent = count; // 화면 글자는 그 값을 비춘 것입니다
+        console.log("현재 카운트:", count);
+      });
+    </script>
+  </body>
+</html>

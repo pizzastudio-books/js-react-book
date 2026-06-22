@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>3장 실습 · 미니 계산기 함수</title>
+  </head>
+  <body>
+    <div id="output" style="white-space: pre-line"></div>
+    <script>
+      // 사칙연산 함수
+      function add(a, b) {
+        return a + b;
+      }
+      function subtract(a, b) {
+        return a - b;
+      }
+      const multiply = (a, b) => a * b; // 곱셈은 짧은 화살표 함수로
+      function divide(a, b) {
+        return a / b;
+      }
+
+      const a = 12;
+      const b = 4;
+
+      const lines = [
+        `${a} + ${b} = ${add(a, b)}`,
+        `${a} - ${b} = ${subtract(a, b)}`,
+        `${a} × ${b} = ${multiply(a, b)}`,
+        `${a} ÷ ${b} = ${divide(a, b)}`,
+      ];
+      lines.forEach((line) => console.log(line));
+
+      // 도전: BMI 계산(키는 m 단위로 변환)
+      function calcBMI(heightCm, weightKg) {
+        const heightM = heightCm / 100;
+        return weightKg / (heightM * heightM);
+      }
+      function getGrade(bmi) {
+        if (bmi < 18.5) return "저체중";
+        else if (bmi < 25) return "정상";
+        else return "과체중";
+      }
+
+      const bmi = calcBMI(170, 65);
+      const bmiLine = `키 170cm, 몸무게 65kg → BMI ${bmi.toFixed(1)} (${getGrade(bmi)})`;
+      console.log(bmiLine);
+      lines.push(bmiLine);
+
+      document.getElementById("output").textContent = lines.join("\n");
+    </script>
+  </body>
+</html>

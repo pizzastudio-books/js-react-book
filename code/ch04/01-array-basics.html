@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>4장 · 01 배열 기초</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔(F12 → Console)을 열어 결과를 확인하세요.</p>
+    <div id="screen"></div>
+    <script>
+      const fruits = ["사과", "바나나", "포도"];
+      console.log("과일 목록:", fruits);
+
+      // 번호는 0부터 시작합니다
+      console.log("0번 칸:", fruits[0]);
+      console.log("1번 칸:", fruits[1]);
+      console.log("2번 칸:", fruits[2]);
+
+      console.log("과일 개수:", fruits.length);
+      console.log("마지막 과일:", fruits[fruits.length - 1]);
+
+      fruits.push("딸기"); // 맨 뒤에 더하기
+      console.log("딸기 추가 후:", fruits);
+
+      fruits.pop(); // 맨 뒤를 빼내기
+      console.log("pop 한 번 후:", fruits);
+
+      fruits[1] = "오렌지"; // 1번 칸만 바꾸기
+      console.log("1번 칸을 바꾼 후:", fruits);
+
+      // 화면에도 현재 목록을 표시(자세한 방법은 6장)
+      const screen = document.getElementById("screen");
+      screen.innerHTML = `
+        <p>현재 과일 목록: <strong>${fruits.join(", ")}</strong></p>
+        <p>총 개수: ${fruits.length}개</p>
+      `;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>8장 · 구조 분해</title>
+  </head>
+  <body>
+    <p>개발자 도구 콘솔을 열어 결과를 확인하세요.</p>
+    <script>
+      const colors = ["red", "green", "blue"];
+
+      // 예전 방식: 순서대로 하나씩 꺼내기
+      const oldFirst = colors[0];
+      const oldSecond = colors[1];
+      console.log("예전 방식:", oldFirst, oldSecond);
+
+      // 구조 분해: 한 줄로 꺼내기 (배열은 순서대로)
+      const [first, second, third] = colors;
+      console.log("구조 분해:", first, second, third);
+
+      // 객체는 이름대로
+      const user = { name: "수진", age: 20, city: "서울" };
+      const { name, age } = user;
+      console.log("객체에서 꺼내기:", name, age);
+
+      // 없을 수 있는 값에는 기본값
+      const { hobby = "없음" } = user;
+      console.log("기본값:", hobby);
+
+      // 함수 입구에서 바로 꺼내기 (React props와 같은 모양)
+      function greet({ name, city }) {
+        return `${city}에 사는 ${name}님 환영합니다!`;
+      }
+      console.log(greet(user));
+    </script>
+  </body>
+</html>
